@@ -81,5 +81,5 @@ func main() {
 	Command("git", "commit", "-m", commitMsg)
 	Command("git", "tag", moduleVersion)
 	Command("git", "push", "origin", moduleVersion)
-	Command("go", "list", "-m", "module", fmt.Sprintf("%s/%s@%s", GITHUB_OWNER, moduleName, moduleVersion))
+	Command("go", "list", "-m", fmt.Sprintf("%s/%s@%s", GITHUB_OWNER, moduleName, moduleVersion))
 }
