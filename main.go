@@ -77,6 +77,8 @@ func main() {
 	fmt.Println("moduleVersion entered:", moduleVersion)
 	commitMsg := fmt.Sprintf("%s:changes for %v", moduleName, moduleVersion)
 	// TODO: Make it select which files to add
+	// TODO: Make it confirm before doing this -
+	// or setup a test env to allow multiple run
 	Command("git", "add", "*")
 	Command("git", "commit", "-m", commitMsg)
 	Command("git", "tag", moduleVersion)
