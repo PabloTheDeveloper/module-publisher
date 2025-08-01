@@ -7,6 +7,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"strings"
 )
 
 func Command(bin string, cmdOps ...string) {
@@ -23,7 +24,7 @@ func Command(bin string, cmdOps ...string) {
 	}
 }
 
-var dryRun = flag.Bool("dry_run", true, "If true, it simply prints out the commands it would normally do.")
+var dryRun = flag.Bool("dry_run", false, "If true, it simply prints out the commands it would normally do.")
 
 var moduleFilePath = flag.String("module_file_path", "", "Module path location.")
 
@@ -67,13 +68,16 @@ func main() {
 	fmt.Println("---------------------------------")
 	fmt.Println("Enter module number such as v0.1.0:")
 	reader := bufio.NewReader(os.Stdin)
-	moduleVersion, err := reader.ReadString('\n')
+	moduleVersion, err := reader.ReadString('\n') // includes new line
 	if err != nil {
 		fmt.Println("Error!", err)
 		return
 	}
+	moduleVersion = strings.TrimSpace(moduleVersion)
+	fmt.Println("moduleVersion entered:", moduleVersion)
 	commitMsg := fmt.Sprintf("%s:changes for %v", moduleName, moduleVersion)
-
+	// TODO: Make it select which files to add
+	Command("git", "add", "*")
 	Command("git", "commit", "-m", commitMsg)
 	Command("git", "tag", moduleVersion)
 	Command("git", "push", "origin", moduleVersion)
