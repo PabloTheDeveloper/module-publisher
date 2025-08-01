@@ -16,5 +16,7 @@ git push origin v0.1.0
 
 GOPROXY=proxy.golang.org go list -m example.com/mymodule@v0.1.0
 ```
+- [ ] Make it easier to test manually
 - [ ] Make it chose which files to add
 - [ ] Make it diff each file
+
