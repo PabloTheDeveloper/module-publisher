@@ -3,20 +3,17 @@
 Don't remember release naming rules - use module-publisher instead!
 
 
-# TODOs
-## V1.0.0 - Working well
+# Tasks
 
-- [ ] Todo
+- [x] Going through https://go.dev/doc/modules/publishing
+- [x] for https://go.dev/doc/modules/version-numbers make it so golang program prompts the user about it.
+- [x] Implement below:
+```
+go mod tidy
+go test ./...
+git commit -m "mymodule: changes for v0.1.0"
+git tag v0.1.0
+git push origin v0.1.0
 
-## v0.0.1-alpha.2 - Publishable /
-
-# Features
-- [ ] Todo
-
-## Code health
-
-- [ ] Todo
-
-## v0.0.0-alpha.1 - Something Working
-- [ ] Todo
-
+GOPROXY=proxy.golang.org go list -m example.com/mymodule@v0.1.0
+```
